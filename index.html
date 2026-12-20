@@ -699,9 +699,7 @@ html.in-request,html.in-request body{overflow:hidden;overscroll-behavior:none}
 @keyframes q-focus{0%,21%{transform:translate3d(0,0,0) scale(var(--q-small));animation-timing-function:ease-in-out}50%{transform:translate3d(0,0,0) scale(1);animation-timing-function:ease-in-out}79%,100%{transform:translate3d(0,0,0) scale(var(--q-small))}}
 @keyframes q-drift{from{transform:translate3d(0,calc(var(--drift,0px) * -1),0)}to{transform:translate3d(0,var(--drift,0px),0)}}
 
-/* Keyboard on phones: the request window follows the visible area (flow.js sets --vv-top on iOS),
-   and the figure fades out instead of vanishing in one frame. */
-.request-window{translate:0 var(--vv-top,0px)}
+/* Keyboard on phones: the figure fades out instead of vanishing in one frame. */
 @media(max-width:680px){.stage[data-step=wishes] .stage-grid .stage-figure{transition:opacity .25s ease}}
 
 </style>
@@ -1399,18 +1397,17 @@ c.onpointerleave=()=>c.style.removeProperty('--shift')
     const available=v&&v.scale===1?Math.min(innerHeight,v.height):innerHeight;
     const compact=editing&&innerWidth<=680&&restingHeight-available>90;
     stage.classList.toggle('typing',compact);
-    if(compact)stage.style.setProperty('--available',available+'px');
+    // Chrome on Android shrinks the page for the keyboard (innerHeight drops): fit the window to it.
+    // Safari on iOS keeps the page size and pans the visible area to the field instead. A window cut
+    // to the visible height would then end above the keyboard and leave an empty band, so on iOS
+    // the window keeps its full height and Safari's own panning brings the field into view.
+    const pageShrank=restingHeight-innerHeight>90;
+    if(compact&&pageShrank)stage.style.setProperty('--available',available+'px');
     else stage.style.removeProperty('--available');
-    // iOS does not shrink the layout for the keyboard: it pans the visible area down to the field,
-    // and the fixed request window slides up out of view. Keep the window over the visible area.
-    const shift=compact&&v&&v.scale===1?Math.max(0,Math.round(v.offsetTop)):0;
-    if(shift)stage.style.setProperty('--vv-top',shift+'px');
-    else stage.style.removeProperty('--vv-top');
   };
   stage.addEventListener('focusin',keyboard);
   stage.addEventListener('focusout',()=>requestAnimationFrame(keyboard));
   window.visualViewport?.addEventListener('resize',keyboard);
-  window.visualViewport?.addEventListener('scroll',keyboard);
   window.addEventListener('resize',keyboard);
   keyboard();
   Scene.init();
