@@ -1,0 +1,453 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Брендбук «Дальше»</title><meta name="robots" content="noindex, nofollow"><style>@font-face{font-family:Onest;font-weight:100 900;font-style:normal;src:url("fonts/Onest.ttf") format("truetype")}.sculpt{position:relative;isolation:isolate;aspect-ratio:880/1774;height:100%;max-width:100%;max-height:100%}
+.sculpt .silver,.sculpt canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sculpt .silver{filter:drop-shadow(0 0 19px #b1c2ff30)}
+.sculpt canvas{mask-size:contain;mask-repeat:no-repeat;mask-position:center;mix-blend-mode:hard-light;opacity:.92}
+.atmos,.atmos:before,.atmos:after{position:absolute;pointer-events:none}
+.atmos{inset:-12% -58%;z-index:-1;transform:scale(var(--spread,.8));transition:transform .8s var(--ease-soft)}
+.atmos:before,.atmos:after{content:'';inset:0;transition:opacity .66s var(--ease-soft)}
+.atmos:before{opacity:var(--blue-power,.12);background:radial-gradient(ellipse at 48% 40%,#759affc9,#426dff4e 21%,transparent 55%)}
+.atmos:after{opacity:var(--amber-power,.04);background:radial-gradient(ellipse 41% 28% at 58% 29%,#ffa066cf,#ff77454d 43%,transparent 100%)}
+.sculpt.gather .atmos{transform:scale(.88)}
+*{box-sizing:border-box}
+html{font-size:.078125vw;background:#f3f6fb;scroll-behavior:smooth;--blue:#1945c9;--ink:#15161a;--sky:#c9dcff;--peach:#ffb282;--night:#14151a}
+body{margin:0;color:var(--ink);font:430 23rem/1.36 Onest,Arial,sans-serif;letter-spacing:-.021em}
+section{position:relative;overflow:hidden;padding:70rem 78rem;height:800rem;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:40rem;background:white}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3,.big,.view{font-weight:505;line-height:1.04;letter-spacing:-.056em;text-wrap:balance}
+h1,h2{font-size:66rem}h3{font-size:31rem;letter-spacing:-.035em;line-height:1.12}
+.big{font-size:80rem}.view{font-size:44rem;line-height:1.1}.blue{color:var(--blue)}.dark .blue{color:var(--sky)}
+p{max-width:43em;text-wrap:pretty}p+p,h3+p,figure p,h2+p{margin-top:16rem}
+small,figcaption,.sm{font:430 18rem/1.4 Onest,Arial,sans-serif;letter-spacing:-.012em}
+figcaption{margin-top:15rem}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}img{display:block;width:100%;height:auto}
+.dark{color:#f5f5f7;background:var(--night)}.ice{background:var(--sky)}.pale{background:#f3f6fb}.dark a{color:var(--sky)}
+.cols,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56rem;align-items:start}.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:38rem}
+.center{align-items:center}.end{align-items:end}.stack{display:flex;flex-direction:column;gap:30rem}.stack>p{margin:0}
+.note{color:#51566a;font-size:19rem;line-height:1.39}.dark .note{color:#bec6db}
+button{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border:none;padding:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #e56a32;outline-offset:3px}
+footer{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:auto 78rem 23rem;letter-spacing:-.02em;font-size:16rem;color:#596073}
+footer a, .dark footer a, .ice footer a{color:inherit;text-decoration:none}
+footer a:hover{text-decoration:underline}.dark footer{color:#b8c2d7}.ice footer{color:#354662}
+#cover{justify-content:space-between;background:#14151a;gap:0}
+#cover .pair{position:absolute;width:665rem;right:-5rem;bottom:-38rem;z-index:-1;filter:drop-shadow(0 0 36rem #a9acff38)}
+#cover .brand{width:505rem;margin-top:8rem}
+#cover h1{font-size:88rem;margin-bottom:18rem}
+#cover p{font-size:28rem;line-height:1.17;max-width:19em;letter-spacing:-.03em}
+#cover .bottom{display:flex;flex-direction:column;gap:10rem;padding-bottom:22rem}
+#cover small{color:#c9dcff}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:0 62rem;grid-auto-flow:column;grid-template-rows:repeat(8,1fr)}
+.toc a{display:flex;align-items:center;gap:28rem;padding:13rem 0;border-top:1px solid #93aee1;font-size:26rem;color:#15161a;letter-spacing:-.036em;text-decoration:none}
+.toc a:hover{color:var(--blue)}.toc span{color:var(--blue);font-size:18rem;font-variant-numeric:tabular-nums}
+.ribbon{position:absolute;inset:0;object-fit:cover;height:100%;z-index:-1}
+#role{text-align:center;align-items:center;gap:52rem}#role .big{max-width:13.6em}
+#role p{max-width:33em;font-size:26rem}
+.row{display:grid;grid-template-columns:31fr 37fr 32fr;gap:34rem;border-top:1.5rem solid #bec5d0;padding-top:22rem;align-items:start}
+.row p{margin:0;font-size:21rem}.row h3{font-size:27rem}
+#voice .row{grid-template-columns:1fr 1.18fr .86fr}.row b{font-size:25rem;line-height:1.2;font-weight:510;color:var(--blue);letter-spacing:-.036em}
+#mark{gap:36rem}.logos{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.logos>div{height:248rem;display:grid;place-items:center}
+.logos img{width:68%}.logos .zone{width:84%;padding:38rem 42rem;border:1.5rem dashed #687794;position:relative}
+.zone img{width:100%}.zone small{position:absolute;top:7rem;left:47%;color:#526187;font-size:16rem}
+#mark .three p,.three .note{font-size:20rem}
+.swatch{height:212rem;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:22rem 20rem;font-size:21rem;line-height:1.2}
+.swatch:hover{box-shadow:inset 0 0 0 3px currentColor}
+.swatch strong{font-size:25rem;letter-spacing:-.045em;font-weight:505}
+.colors{display:grid;grid-template-columns:repeat(6,1fr)}
+#palette .three p{font-size:20rem}
+#contrast .cols{grid-template-columns:1fr 1.05fr}
+.dual{display:grid;grid-template-columns:1fr 1fr;height:270rem;background:#fff}
+.dual div{display:grid;place-items:center}.dual i{width:122rem;height:122rem;background:#bad1ff;border-radius:50%}
+.test{display:flex;justify-content:space-between;padding:15rem 0;border-bottom:1px solid #bec9d8;font-size:21rem;font-variant-numeric:tabular-nums}
+.test b{font-weight:520}.ink{background:#15161a;color:white}
+.typehero{font-size:177rem;line-height:.98;font-weight:505;letter-spacing:-.068em}
+.spec{border-top:1px solid #99afd2;display:grid;grid-template-columns:1fr 280rem;gap:10rem;align-items:center;padding:16rem 0}.spec>span:last-child{font-size:18rem;line-height:1.35;letter-spacing:-.02em}
+#type{gap:19rem}
+#signs h2 img{display:inline-block;width:1em;vertical-align:-.05em;margin-left:.25em}
+.glyphs{display:grid;grid-template-columns:repeat(6,1fr);gap:24rem}
+.glyphs figure{display:flex;flex-direction:column;align-items:center}
+.glyphs img{width:81rem;height:81rem;object-fit:contain}
+#signs .three p{font-size:20rem}
+#light .text{max-width:605rem;z-index:2;display:flex;flex-direction:column;gap:30rem}
+#light .text p{margin:0}.stage{position:absolute;right:60rem;top:0;width:500rem;height:800rem;display:flex;align-items:center;justify-content:center}
+#light .sculpt{height:650rem}
+.pills{display:flex;gap:9rem;flex-wrap:wrap}
+.pills button,.pill{min-height:44px;font-size:18rem;padding:11rem 18rem;border:1px solid #828999;border-radius:50rem;line-height:1.2}
+.pills [aria-pressed=true]{color:#14151a;background:#bad1ff;border-color:transparent}.pills [aria-pressed=true]:before{content:'✓ ';font-family:Arial,sans-serif}
+.pills [data-b][aria-pressed=true]{background:#ffc7a6}
+.word svg{width:100%;height:auto;display:block}.playbox{display:grid;place-items:center;min-height:230rem;background:#c9dcff}.playbox .word{color:var(--ink);width:80%}
+.democta{background:linear-gradient(115deg,#c9dcff,#f9f9ff,#ffc7a6);color:#14151a;display:flex;gap:22rem;align-items:center;border-radius:90rem;font-weight:520;position:relative;overflow:hidden;padding:19rem 26rem}
+.democta svg{width:27rem;height:27rem;transition:rotate .4s}
+.democta:hover svg{rotate:18deg}
+#motion .cols{gap:36rem}
+#screen .cols{grid-template-columns:4fr 1fr;gap:50rem}
+#screen .desktop img,#screen .phone img{border-radius:11rem}
+#screen .desktop figcaption{max-width:43em}
+#form .cols{grid-template-columns:1.9fr 1fr;gap:42rem}
+#form .cols img{border-radius:11rem}
+#mentor .cols{grid-template-columns:1.22fr 1fr}
+#mentor img{border-radius:10rem}
+#slides{gap:37rem}
+.sample{aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size}
+.sample img{position:absolute}
+.sample .logo{width:16%;left:7%;top:10%}
+.sample .whole{height:100%;object-fit:cover;inset:0}
+.sample .person{width:37.5%;left:47%;top:5%}
+.sample .st{font-size:6.4cqw;font-weight:500;line-height:1.06;letter-spacing:-.055em;position:absolute;top:39%;left:7%}
+.sample .quote{font-size:3cqw;line-height:1.22;position:absolute;top:55%;left:7%}
+.sample .qq{font-size:5.35cqw;top:25%}
+.sample .pin{width:6%;top:10%;left:47%}.sample .ct{font-size:5.25cqw;text-align:center;position:absolute;top:33%;width:100%;font-weight:500;line-height:1.1;letter-spacing:-.05em}
+#slides .three{gap:22rem}#slides .cols p{font-size:21rem}
+#post .cols{grid-template-columns:1fr 435rem;gap:90rem}
+.poster{aspect-ratio:4/5;padding:32rem;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
+.poster img:first-child{width:33%}.poster img:last-child{width:81%;position:absolute;right:-2%;bottom:-20%}
+.poster p{font-size:41rem;letter-spacing:-.05em;line-height:1.04;font-weight:505;z-index:1;margin-top:37rem}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:33rem 60rem}
+.steps h3{font-size:27rem}.steps p{font-size:21rem;margin-top:9rem}
+#end .endlogo{width:238rem}
+#printbtn{position:fixed;bottom:15px;right:18px;border-radius:50px;background:#15161a;color:white;padding:13px 20px;font-size:15px;box-shadow:0 2px 18px #131c3224}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 24px;font-size:16px;border-radius:28px;z-index:5}
+@media(min-width:901px){#printbtn{opacity:0;pointer-events:none}#printbtn:focus{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media screen and (max-width:970px){
+ html{font-size:1px}body{font-size:18px}
+ section{height:auto;min-height:auto;padding:62px 6vw 84px;gap:32px}
+ .cols,.three,.steps,#screen .cols,#form .cols,#mentor .cols,#post .cols,#contrast .cols,#slides .three{grid-template-columns:1fr;gap:26px}
+ .row,#voice .row{grid-template-columns:1fr;gap:10px;padding-top:18px}
+ .row p,#mark .three p,#signs .three p,#palette .three p,#slides .cols p,.steps p,.note,.three .note{font-size:17px}
+ .big,h1,h2,#role .big{font-size:clamp(34px,7vw,61px)}.view{font-size:30px}
+ h3,.row h3,.steps h3{font-size:24px}.row b{font-size:21px}
+ .sm,figcaption,small{font-size:16px}
+ #cover{padding:42px 6vw 0;min-height:0}#cover .brand{width:min(310px,74vw);margin:0 0 52px}
+ #cover h1{font-size:clamp(45px,11vw,82px);margin:0}#cover p{font-size:21px}
+ #cover .pair{position:relative;width:min(93vw,450px);right:auto;align-self:center;bottom:0;margin-top:-4px;order:3}#cover .bottom{padding-bottom:0}
+ .toc{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:auto}.toc a{font-size:20px;gap:17px}
+ #role p{font-size:19px}#role{gap:32px;min-height:65svh}.logos{grid-template-columns:1fr}.logos>div{height:auto;padding:40px 10px}.logos .zone{padding:8vw 6vw}
+ .colors{grid-template-columns:repeat(2,1fr)}.swatch{height:142px;font-size:16px;padding:16px 12px}.swatch strong{font-size:21px}
+ .dual{height:170px}.dual i{width:min(23vw,100px);height:min(23vw,100px)}
+ .test{font-size:16px}.typehero{font-size:18vw}
+ .spec{grid-template-columns:1fr;gap:10px}.spec>span:last-child{font-size:16px}.spec .view{font-size:28px}
+ .glyphs{grid-template-columns:repeat(3,1fr);gap:26px 8px}.glyphs img{width:53px;height:53px}.glyphs figcaption{font-size:14px}
+ .stage{position:relative;width:100%;height:380px;right:auto;order:2}#light .sculpt{height:100%}#light .text{max-width:100%;gap:21px}.pills button,.pill{font-size:16px}
+ .playbox{min-height:160px}.phone{display:grid;grid-template-columns:1fr .8fr;gap:20px;align-items:center}
+ .poster{width:min(100%,405px);padding:6vw;margin:auto}.poster p{font-size:min(8vw,40px);margin-top:7vw}
+ footer{inset:auto 6vw 21px;font-size:15px}.sample{max-width:570px}
+ #printbtn{display:none}
+}
+@page{size:1280px 800px;margin:0}
+@media print{
+ html{font-size:1px;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ section{break-inside:avoid;break-after:page}section:last-of-type{break-after:auto}
+ .web,#printbtn,#toast{display:none!important}.pills button{min-height:0}
+ *{transition:none!important;animation:none!important}
+}
+:root{--ease-soft:cubic-bezier(.45,0,.2,1)}
+.playbox.dark{background:var(--night)}.playbox.dark .democta{color:var(--ink);text-decoration:none;background:radial-gradient(ellipse at 92% 84%,#ffb282,transparent 58%),radial-gradient(ellipse at 15% 11%,#97baff,transparent 68%),#f9f9ff}
+.printlit{display:none}
+#motion h2,#mentor h2{font-size:60rem}
+#mentor .stack p,#form .stack p,#post .stack p:not(.note){font-size:21rem}
+#end{gap:45rem}
+.poster img:last-child{width:81%;bottom:-12%}
+@media print{.stage .sculpt{display:none}.stage .printlit{display:block;width:100%}}
+@media screen and (max-width:970px){
+#motion h2,#mentor h2{font-size:clamp(34px,7vw,61px)}#mentor .stack p,#form .stack p,#post .stack p:not(.note){font-size:18px}
+.poster{padding:min(6vw,32px)}.poster p{margin-top:min(7vw,36px)}.playbox.dark .democta{gap:12px;padding:17px 18px;font-size:17px}
+}
+@media print,screen and (min-width:971px){
+ #evidence,#voice{gap:26rem}
+ #voice .row{grid-template-columns:26fr 35fr 39fr}
+ #evidence .row{grid-template-columns:27fr 37fr 36fr}
+ #voice .row p,#evidence .row p{font-size:20rem}
+ #evidence .row,#voice .row{padding-top:18rem}
+}
+.test+p,.dual+p{margin-top:13rem}
+.ice .note{color:#39455d}
+#mark .zone img{height:auto}
+#motion .democta:focus-visible svg{rotate:18deg}
+#end .endlogo img{width:100%}
+@media screen and (max-width:970px){.phone{grid-template-columns:1fr 1fr}.phone img{max-width:300px}}
+#palette{gap:28rem}
+#palette .swatch{height:178rem}
+#palette .options{display:flex;align-items:center;gap:12rem;flex-wrap:wrap}
+.options button{border-radius:50rem;padding:13rem 19rem;font-size:18rem;line-height:1.2}
+.options button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.options small{margin-left:auto;max-width:210rem}
+.sample .quote{font-size:max(12px,3.55cqw);line-height:1.17}
+@media screen and (max-width:970px){
+#palette .swatch{height:135px}.options small{margin-left:0;max-width:none}.options button{font-size:16px}
+}
+
+#voice{gap:22rem}
+#voice h2{font-size:58rem}
+#voice .cols{gap:46rem}
+#voice p{margin:0;max-width:none}
+#voice .intro{font-size:25rem;line-height:1.28;letter-spacing:-.03em}
+#voice .research p{font-size:19rem;line-height:1.34}
+#voice .uses figcaption{font-size:18rem;line-height:1.32;margin-top:12rem}
+.scene-example{height:142rem;overflow:hidden;position:relative;display:flex;align-items:center;padding:0 27rem}
+.scene-example strong{font-weight:505;font-size:33rem;line-height:1.02;letter-spacing:-.05em}
+.scene-example img{position:absolute;height:97%;width:auto;right:9%;bottom:1%}
+.scene-example.dark img{width:37%;height:auto;right:3%;top:6%;bottom:auto}
+#voice .voice-rule{border-top:1px solid #bec5d0;font-size:22rem;line-height:1.28;padding-top:16rem;color:var(--blue)}
+@media screen and (max-width:970px){
+#voice{gap:24px}
+#voice h2{font-size:clamp(34px,7vw,61px)}
+#voice .intro,#voice .voice-rule{font-size:20px}
+#voice .cols{gap:20px}
+#voice .research p,#voice .uses figcaption{font-size:17px}
+.scene-example{height:clamp(110px,29vw,190px);padding:0 5%}
+.scene-example strong{font-size:clamp(19px,5.5vw,36px)}
+.scene-example img{height:90%;right:5%;bottom:4%}
+.scene-example.dark img{width:39%}
+}
+</style></head>
+<body>
+<section id="cover" class="dark">
+<img class="brand" src="logo/02-white-ink.svg" alt="дальше">
+<img class="pair" src="art/pair.png" alt="Две фигуры в мягком синем и персиковом свете">
+<div class="bottom"><h1>Брендбук</h1><p>Наставник после выпуска</p></div>
+<small>Руководство для команды · Версия 1.2</small>
+</section>
+<section id="contents" class="ice">
+<h2>Содержание</h2>
+<nav class="toc" aria-label="Содержание"><a href="#role"><span>03</span>Идея и аудитория</a><a href="#evidence"><span>04</span>Доверие и исследования</a><a href="#voice"><span>05</span>Мнимая молодёжность</a><a href="#mark"><span>06</span>Название и логотип</a><a href="#palette"><span>07</span>Палитра</a><a href="#contrast"><span>08</span>Контраст и восприятие</a><a href="#type"><span>09</span>Типографика</a><a href="#signs"><span>10</span>Рисованные знаки</a><a href="#light"><span>11</span>Скульптура и свет</a><a href="#motion"><span>12</span>Движение</a><a href="#screen"><span>13</span>Первый экран</a><a href="#form"><span>14</span>Анкета</a><a href="#mentor"><span>15</span>Наставники и фонды</a><a href="#slides"><span>16</span>Презентации</a><a href="#post"><span>17</span>Материалы фонда</a><a href="#end"><span>18</span>Перед публикацией</a></nav>
+</section>
+<section id="role" data-title="Идея и аудитория">
+<img class="ribbon" src="art/ribbon.png" alt="">
+<h2 class="big blue">С кем посоветоваться, когда впервые снимаешь жильё?</h2>
+<p>«Дальше» помогает выпускникам детских домов от 18 лет обратиться за наставником. Начать можно с одного вопроса. Рассказывать всю свою историю необязательно.</p>
+<p>Куратор фонда помогает найти подходящего человека. Наставник может вместе с выпускником разобрать договор и составить список вопросов владельцу квартиры. Решение об аренде остаётся за выпускником.</p>
+<footer><a href="#contents">Содержание</a><span>03 / 18</span></footer></section>
+<section id="evidence" data-title="Доверие и исследования">
+<h2>Что мы узнали о доверии</h2>
+<div class="row"><h3><a href="https://mental.jmir.org/2023/1/e38346">TrustScapes</a><br><span class="note">30 участников, 17–21 год</span></h3><p>В обсуждении сайта о ментальном здоровье участники обращали внимание на авторов ресурса, качество оформления и условия приватности.</p><p>В заявке поясняем, кто увидит ответ. Перед передачей контакта нужно назвать конкретный фонд и дать ссылку на его программу.</p></div>
+<div class="row"><h3><a href="https://design.google/library/expressive-material-design-google-research">Material 3 Expressive</a><br><span class="note">Исследование Google</span></h3><p>Участники 18–24 лет особенно часто предпочитали выразительные макеты. В сравнении менялись сразу несколько элементов интерфейса.</p><p>В нашей форме поле для текста, подсказки и кнопки работают вместе. Эффект одной только формы кнопки нам неизвестен.</p></div>
+<div class="row"><h3><a href="https://formative.jmir.org/2025/1/e73281/">FostrSpace</a><br><span class="note">Совместное проектирование</span></h3><p>Молодые люди с опытом приёмной опеки участвовали в выборе названия и содержания приложения. Они сами предложили важные категории ресурсов.</p><p>На встрече с выпускниками стоит спросить, какие ситуации они узнают в примерах и как сами назвали бы темы встреч.</p></div>
+<p class="note">Это исследования других продуктов. Предпочтения нашей аудитории и влияние дизайна на число заявок пока не проверены.</p>
+<footer><a href="#contents">Содержание</a><span>04 / 18</span></footer></section>
+<section id="voice" data-title="Мнимая молодёжность" class="pale">
+<h2>Мнимая молодёжность в дизайне</h2>
+<p class="intro">Когда взрослые решают, что «всем в 18–25 лет нравятся стикеры и граффити», у них может получиться сайт про то, как они представляют себе молодёжь. Выпускнику бывает трудно узнать в этом образе себя.</p>
+<div class="cols research">
+<p>В <a href="https://media.nngroup.com/media/reports/free/Designing_for_Young_Adults_3rd_Edition.pdf#page=107">исследовании NN/g</a> одного участника раздражал ролик Glasgow Caledonian University с обилием анимации. Из него было трудно понять, каково там учиться. Другому участнику понравилась новая версия про один день студентов.</p>
+<p>На <a href="https://media.nngroup.com/media/reports/free/Designing_for_Young_Adults_3rd_Edition.pdf#page=162">сайте кампании truth</a> участник сразу заметил, что авторы обращаются к его поколению. Ему понравилось, как дерзкий текст сочетается с модным оформлением. Эту реакцию нельзя переносить на всех его ровесников.</p>
+</div>
+<div class="cols uses">
+<figure><div class="scene-example ice"><strong>Встреча<br>в скейт-парке</strong><img src="examples/early-skater.png" alt="Стикер с единорогом на скейте из ранней презентации"></div>
+<figcaption>Стикер может быть привычной частью стиля бренда. На этой афише он ещё и подсказывает, чем займутся участники. А на главной «Дальше» скейт мог бы выглядеть как попытка угадать вкусы выпускников.</figcaption></figure>
+<figure><div class="scene-example dark"><strong>Наставник<br>после выпуска</strong><img src="art/pair.png" alt="Две фигуры рядом, освещённые синим и персиковым светом"></div>
+<figcaption>Для «Дальше» мы выбрали две фигуры рядом. Так мы показываем, какие отношения предлагаем. Наставник и выпускник обсуждают вопрос вместе, а решение принимает выпускник.</figcaption></figure>
+</div>
+<p class="voice-rule">Поэтому мы обращаемся на «вы» и начинаем с конкретной ситуации. «Что спросить у хозяина квартиры?» — вопрос, который можно обсудить, даже если у нас разные вкусы и разный опыт.</p>
+<footer><a href="#contents">Содержание</a><span>05 / 18</span></footer></section>
+<section id="mark" data-title="Название и логотип">
+<h2>Название и логотип</h2>
+<div class="logos"><div class="pale"><div class="zone"><small>½ H</small><img alt="Тёмный логотип" src="logo/02-dark-ink.svg"></div></div><div class="dark"><img src="logo/02-white-ink.svg" alt="Светлый логотип"></div></div>
+<div class="three"><article><h3>В тексте</h3><p>Пишем «Дальше» с прописной буквы. Название напоминает о следующем шаге, который человек выбирает сам. В логотипе все буквы строчные.</p></article><article><h3>В макете</h3><p>Берём SVG из серии 02. Последние буквы уже тянутся вперёд. Сохраняем пропорции, контраст и однотонную заливку исходного файла.</p></article><article><h3>Свободное поле</h3><p>Для новых макетов предлагаем оставить вокруг знака половину его высоты H. Начальная ширина для экрана — 128 px. Проверяем, различимы ли «ше».</p></article></div>
+<footer><a href="#contents">Содержание</a><span>06 / 18</span></footer></section>
+<section id="palette" data-title="Палитра">
+<h2>Цвет и его задача</h2>
+<div class="colors"><button class="swatch" data-hex="#15161A" style="background:#15161A;color:#fff"><strong>Графит</strong><span>#15161A</span></button><button class="swatch" data-hex="#F3F6FB" style="background:#F3F6FB;color:#15161A"><strong>Облако</strong><span>#F3F6FB</span></button><button class="swatch" data-hex="#C9DCFF" style="background:#C9DCFF;color:#15161A"><strong>Небо</strong><span>#C9DCFF</span></button><button class="swatch" data-hex="#1945C9" style="background:#1945C9;color:#fff"><strong>Синий</strong><span>#1945C9</span></button><button class="swatch" data-hex="#FFB282" style="background:#FFB282;color:#15161A"><strong>Персик</strong><span>#FFB282</span></button><button class="swatch" data-hex="#FFC7A6" style="background:#FFC7A6;color:#15161A"><strong>Абрикос</strong><span>#FFC7A6</span></button></div>
+<div class="three">
+<article><h3>Основной текст</h3><p>На белом фоне используем графит. Для объяснений оставляем светлый фон. Объём и свечение фигур лучше видны на тёмном #14151A. Текст на нём — #F5F5F7.</p></article>
+<article><h3>Действие и выбор</h3><p>Для ссылок на белом берём насыщенный синий. В анкете у каждой группы ответов свой цвет. Выбор подтверждаем галочкой.</p></article>
+<article><h3>Свет</h3><p>Персиковый оставляем для иллюстраций и тёплых акцентов. Ошибку обозначаем отдельно, пояснением и цветом #B3261E на белом.</p></article>
+</div><div class="options"><button style="background:#bad1ff" data-hex="#BAD1FF">✓ Увлечения <span>#BAD1FF</span></button><button style="background:#ffc7a6" data-hex="#FFC7A6">✓ Темы <span>#FFC7A6</span></button><button style="background:#e2d9ff" data-hex="#E2D9FF">✓ Знакомство <span>#E2D9FF</span></button><small class="web" id="copyhint">Нажмите на цвет, чтобы скопировать HEX.</small></div>
+<footer><a href="#contents">Содержание</a><span>07 / 18</span></footer></section>
+<section id="contrast" data-title="Контраст и восприятие" class="pale">
+<h2>Один оттенок на двух фонах</h2>
+<div class="cols center">
+<div><div class="dual"><div class="ink"><i></i></div><div><i></i></div></div><p class="note">Оба круга залиты #BAD1FF. На графите тот же голубой кажется ярче. Такой эффект показывает и <a href="https://news.mit.edu/2020/study-visual-illusion-brightness-0617">демонстрация MIT</a>.</p></div>
+<div><div class="test"><b>Текст и фон</b><b>Контраст</b></div><div class="test"><span>Графит на белом</span><span>18,08∶1</span></div><div class="test"><span>Синий на белом</span><span>7,68∶1</span></div><div class="test"><span>Синий на небесном</span><span>5,54∶1</span></div><div class="test"><span>Персиковый на белом</span><span>1,76∶1</span></div><div class="test"><span>Графит на абрикосовом</span><span>12,03∶1</span></div><p class="note">Для обычного текста ориентир <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 2.2 AA</a> составляет 4,5:1. У персикового на белом контраст слишком низкий для подписи.</p></div>
+</div>
+<p>В <a href="https://link.springer.com/article/10.3758/s13423-024-02615-z">обзоре 132 исследований</a> авторы разделяют ассоциации с цветом и переживания в конкретной ситуации. Поэтому в «Дальше» синий обозначает действие или выбор. Вопрос о доверии к сервису остаётся открытым.</p>
+<footer><a href="#contents">Содержание</a><span>08 / 18</span></footer></section>
+<section id="type" data-title="Типографика" class="ice">
+<h2 class="typehero">Onest</h2>
+<div>
+<div class="spec"><span class="view">Наставник после выпуска</span><span>Onest 505<br>Заголовок сайта</span></div>
+<div class="spec"><span style="font-size:30rem;font-weight:520;line-height:1.16;letter-spacing:-.03em">Как вам удобно встречаться?</span><span>Onest Medium<br>Вопрос или подзаголовок</span></div>
+<div class="spec"><span>Если удобнее онлайн, город можно пропустить.</span><span>Onest 430<br>Основной текст сайта</span></div>
+<div class="spec"><span style="font-size:18rem">Увидит куратор фонда</span><span>Onest 430<br>Пояснение к полю</span></div>
+</div>
+<p class="note">При ширине экрана 1440 px кегль главного заголовка — около 95 px, при ширине 390 px — 43 px. Основной текст сайта набран в 17 и 16,5 px соответственно. В заголовках сближаем буквы до −0,06 em, в абзацах оставляем почти обычный интервал.</p>
+<footer><a href="#contents">Содержание</a><span>09 / 18</span></footer></section>
+<section id="signs" data-title="Рисованные знаки">
+<h2>Как обжиться в новом городе?<img src="symbols/city.svg" alt=""></h2>
+<div class="glyphs"><figure><img src="symbols/city.svg" alt=""><figcaption>Переезд</figcaption></figure><figure><img src="symbols/home.svg" alt=""><figcaption>Жильё</figcaption></figure><figure><img src="symbols/choice.svg" alt=""><figcaption>Выбор</figcaption></figure><figure><img src="symbols/interests.svg" alt=""><figcaption>Увлечения</figcaption></figure><figure><img src="symbols/topics.svg" alt=""><figcaption>Темы</figcaption></figure><figure><img src="symbols/meeting.svg" alt=""><figcaption>Знакомство</figcaption></figure></div>
+<div class="three"><div><h3>Жест</h3><p>У знаков округлые концы и чуть неровный поворот линии. Петля в стрелке продолжает направление последних букв логотипа.</p></div><div><h3>Место</h3><p>Один знак ставим рядом с вопросом или названием вкладки. На тёмном фоне осветляем линию. Подпись объясняет действие.</p></div><div><h3>Уместность</h3><p>Домик рядом с вопросом об аренде помогает заметить тему. Рядом с согласием на передачу данных оставляем только ясный текст и управление.</p></div></div>
+<p class="note">Стикер может быть уместен, если он связан с темой. Прежде чем его добавить, спросите, что он поясняет. Одного желания говорить «по-молодёжному» мало.</p>
+<footer><a href="#contents">Содержание</a><span>10 / 18</span></footer></section>
+<section id="light" data-title="Скульптура и свет" class="dark">
+<div class="text">
+<h2>Как меняется свет</h2>
+<p>Фигура стоит свободно, с расправленными плечами. Объём виден по складкам ткани и мягкому свету по краю. В паре обе фигуры одинаково важны. На главной странице они смотрят в одну сторону. Разница в цвете помогает различить силуэты.</p>
+<p>После выбора города фигура остаётся серебристой. Увлечения добавляют синий свет, темы встреч — персиковый. Тёплое пятно держим у плеча и на рукаве. Даже при одном ответе свет мягко расходится по ткани.</p>
+<div class="pills web" aria-label="Подсветка фигуры"><button data-a aria-pressed="true">Увлечения</button><button data-b aria-pressed="true">Темы встреч</button></div>
+<p class="note"><span class="web">Включайте и выключайте ответы, чтобы сравнить состояния. </span>Свет реагирует на количество ответов. Текст учитывается только по факту заполнения. По оттенку нельзя судить о человеке или его шансах найти наставника.</p></div>
+<div class="stage"><div class="sculpt"><div class="atmos"></div><img class="silver" src="art/neutral.png" alt="Фигура в полный рост в свободном свитере и широких брюках"><canvas width="180" height="360" aria-hidden="true"></canvas></div><img class="printlit" src="art/light.png" alt="Два оттенка света на фигуре"></div>
+<footer><a href="#contents">Содержание</a><span>11 / 18</span></footer></section>
+<section id="motion" data-title="Движение">
+<h2>Как элементы отвечают на действие</h2>
+<div class="cols"><figure><div class="playbox"><a class="word" aria-label="дальше, к обложке" href="#cover"><svg xmlns="http://www.w3.org/2000/svg" aria-label="дальше" role="img" width="478" height="99" viewBox="0 0 478 99"><g transform="translate(1 19)"><g fill="currentColor" fill-rule="evenodd"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 74V47.5H6C12 41 12.3 30 14 1H61V47.5H69V74H56V60H13V74ZM21.2 47.5H47V13.5H27C25.9 31.7 25.9 39 21.2 47.5Z"/><path transform="translate(70.2 0)" fill-rule="evenodd" d="M61 60H47V52C43 57.8 36 61 27 61 11 61 0 48.5 0 30.5S11 0 27 0C36 0 43 3.2 47 9V1H61ZM47 30.5C47 20 40 13 30.5 13 21 13 14 20 14 30.5S21 48 30.5 48 47 41 47 30.5Z"/><path transform="translate(135.7 0)" fill-rule="evenodd" d="M0 60L21 1H38L59 60H44.2L29.5 15 14.8 60Z"/><path transform="translate(198.7 0)" d="M0 1H14 C14 6 15.4 15 16.4 20 H29 C43 20 57.8 26.4 57.8 37.5 C57.8 49.4 42.5 60 28 60 H0 C2 44 2 17 0 1Z M16.8 31.7 C17 36 16.3 43.5 15.2 48.3 H27 C34 48.3 42.7 44.1 42.7 38.6 C42.7 34 36.3 31.7 28.5 31.7Z"/><path transform="translate(254.1 0)" d="M1.8 1H15.8 C15.8 7 21.8 11 24.8 17 C27.8 22 28.8 25 28.8 30 C28.8 36 24.8 42 21.8 47.5 H38.8 C41.8 43 47.8 37 47.8 31 C47.8 26 45.8 22 42.8 18 C38.8 12 32.8 7 32.8 1 H46.8 C46.8 6 53.8 11 58.8 17 C62.8 22 63.8 26 63.8 31 C63.8 37 57.8 43 53.8 47.5 H70.8 C75.8 43 82.8 38 82.8 32 C82.8 27 79.8 23 75.8 18 C70.8 12 63.8 7 63.8 1 H77.8 C77.8 6 85.8 11 91.8 17 C96.8 22 100.8 27 100.8 32 C100.8 37 96.8 43 90.8 48 C84.8 53 81.8 56 81.8 60 H1.8 C1.8 55 4.8 49 8.8 43 C11.8 38 13.8 35 13.8 30 C13.8 26 12.8 22 9.8 17 C6.8 12 1.8 7 1.8 1 Z"/><path transform="translate(335.1 0)" d="M42.4 35.1 C40.8 43.9 45.3 49.2 54.9 49.2 C63.8 49.2 71.3 46.6 77.8 40.7 L103.3 45 C85.8 56.8 66.8 61 49.8 61 C36.8 61 29.4 57.5 26.8 51.9 C24.1 46 27 38.8 27 31 C27 24 24.5 20 24.5 14 C24.5 10.1 26 7.1 28.8 4.8 C32.7 1.6 38 0 45.8 0 C67.8 0 90.6 12.1 95 30.5 L96.2 35.1 Z M42.5 24.8 H74.3 C69 16.2 59.9 11.6 50.3 11.6 C41.3 11.6 40.2 16.5 42.5 24.8 Z"/></g></g></svg></a></div><figcaption>При наведении или фокусе с клавиатуры последние буквы тянутся вперёд за 390 мс. Когда курсор или фокус уходит, знак за 530 мс возвращается к основной форме.</figcaption></figure>
+<figure><div class="playbox dark"><a class="democta" href="#form">Найти наставника <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M1 12c5-1 10-1 15-1.6l-3.8-4.1c-1.4-1.6.1-3.1 1.9-2 2.4 1.5 4 3.9 7.3 5.9 1.5.9 1.6 2.2.1 3.2-3 2-5.8 4.9-8.3 6.3-1.8.9-2.9-.5-1.6-2l4.3-4.4c-4.3.2-10.3.5-14.9.1-.7-.1-.7-1.2 0-1.4Z"/></svg></a></div><figcaption>В кнопке два оттенка плавно переходят друг в друга. Надпись остаётся на месте, стрелка реагирует на наведение. В этом примере кнопка ведёт к разбору анкеты.</figcaption></figure></div>
+<p>В анкете выбор отмечаем сразу. Свет плавно меняется за 600 мс. Следующий шаг доступен во время перехода.</p>
+<p class="note">Если в системе включено уменьшение движения, сразу показываем итоговое состояние. Смысл действия должен быть понятен и на статичном кадре.</p>
+<footer><a href="#contents">Содержание</a><span>12 / 18</span></footer></section>
+<section id="screen" data-title="Первый экран" class="pale">
+<h2>Первый экран сайта</h2>
+<div class="cols center">
+<figure class="desktop"><img src="examples/1382x764hero.png" alt="Главная страница проекта на компьютере"><figcaption>Заголовок и пара занимают сопоставимое место. Кнопку «Найти наставника» ставим под ними по центру. На широком экране оставляем под контент 87% ширины, максимум 1400 px.</figcaption></figure>
+<figure class="phone"><img src="examples/390x844hero.png" alt="Главная страница на телефоне"><figcaption>На телефоне оставляем по краям около 5,5% ширины экрана.</figcaption></figure>
+</div><footer><a href="#contents">Содержание</a><span>13 / 18</span></footer></section>
+<section id="form" data-title="Анкета">
+<h2>Как устроена заявка</h2>
+<div class="cols center">
+<figure><img src="examples/1382x764filled.png" alt="Экран анкеты с подсвеченной фигурой и выбранными ответами"><figcaption>Человек видит, кто прочитает сообщение. Можно написать своими словами, отметить готовые варианты или перейти к следующему шагу.</figcaption></figure>
+<div class="stack"><div><h3>Формат встреч</h3><p>Если очных встреч в городе нет, предлагаем онлайн. Меняем формат только с согласия выпускника.</p></div><div><h3>Навигация</h3><p>Когда открывается анкета, фон перестаёт прокручиваться. «Назад» возвращает на предыдущий шаг.</p></div><div><h3>Контакты в конце</h3><p>Сначала показываем весь запрос и даём его изменить. Затем спрашиваем, куда написать.</p></div></div>
+</div><p class="note">Визуальный ориентир — <a href="https://design.google/library/the-next-interface-gemini">The Next Interface от Google Design</a>. Нам близка идея, что человек управляет происходящим на экране. В анкете это видно по возможности изменить или убрать любой ответ перед отправкой.</p>
+<footer><a href="#contents">Содержание</a><span>14 / 18</span></footer></section>
+<section id="mentor" data-title="Наставники и фонды" class="ice">
+<h2>Что важно будущему наставнику</h2>
+<div class="cols center">
+<figure><img src="examples/1382x764mentor.png" alt="Страница для будущих наставников"><figcaption>Сохраняем тот же масштаб заголовка, шрифт и характер света. Действие меняется вместе с задачей человека.</figcaption></figure>
+<div class="stack"><div><h3>Пример сообщения</h3><p>«Подумайте, какой день вы сможете регулярно оставлять для встреч. Уточните у фонда, как проходит обучение и кто будет на связи после знакомства».</p></div>
+<div><h3>Кто за что отвечает</h3><p>Сервис помогает обратиться в программу. Фонд определяет условия участия, отбирает и готовит наставников. Куратор обсуждает ожидания и предлагает знакомство. Решение принимают оба участника.</p></div>
+</div></div><p class="note">В прототипе заявки никуда не уходят. Перед запуском для каждой программы нужно подтвердить возраст участников, географию, доступные форматы и порядок связи с куратором.</p>
+<footer><a href="#contents">Содержание</a><span>15 / 18</span></footer></section>
+<section id="slides" data-title="Презентации">
+<h2>Как собрать презентацию</h2>
+<div class="three">
+<figure><div class="sample dark"><img class="logo" src="logo/02-white-ink.svg" alt="дальше"><img class="person" src="art/silver.png" alt=""><div class="st">Наставник<br>после выпуска</div></div><figcaption>На обложке ставим фигуру справа. Оставляем между силуэтом и заголовком свободное место.</figcaption></figure>
+<figure><div class="sample"><img class="whole" src="art/ribbon.png" alt=""><img class="pin" src="symbols/home.svg" alt=""><div class="ct blue">С кем посоветоваться,<br>когда впервые снимаешь жильё?</div></div><figcaption>Для вопроса даём больше света. Одного знака рядом с текстом достаточно, чтобы обозначить тему.</figcaption></figure>
+<figure><div class="sample dark"><img class="whole" src="art/pair-background.png" alt=""><img class="logo" src="logo/02-white-ink.svg" alt="дальше"><div class="st qq">Разговор<br>на равных</div><div class="quote">«С чего начать<br>разговор?»</div></div><figcaption>Когда говорим о знакомстве, показываем пару. Оставляем лица открытыми и пишем на ровном фоне.</figcaption></figure>
+</div>
+<div class="cols"><div><h3>Размеры для экрана 16∶9</h3><p>На холсте 1280 × 720 px оставляем по краям 88 px. Ширина логотипа — около 206 px. Растягиваем и уменьшаем его только пропорционально.</p></div><div><h3>Текст в PowerPoint</h3><p>Для широкоформатного слайда в 13⅓ дюйма берём Onest Medium 61–62 пт на обложке, 45 пт в заголовке и 21–22,5 пт для основного текста. Проверяем переносы после экспорта.</p></div></div>
+<footer><a href="#contents">Содержание</a><span>16 / 18</span></footer></section>
+<section id="post" data-title="Материалы фонда" class="pale">
+<div class="cols center">
+<div class="stack"><h2>Публикация<br>для фонда</h2>
+<p>На обложке ставим вопрос, который выпускник мог бы задать сам. В подписи объясняем, кому подходит программа и что произойдёт после обращения.</p>
+<div><h3>Пример подписи</h3><p>«Если вам уже есть 18 и вы выпустились из детского дома, с наставником можно обсудить переезд. Например, как выбрать район и где искать жильё. В заявке укажите, как вам удобнее встречаться. Куратор обсудит с вами варианты знакомства».</p></div>
+<p class="note">Для реальной публикации добавим ссылку на программу. Если готовим материал с фондом «Значим», заранее согласуем подпись, условия программы и размещение обоих логотипов.</p></div>
+<div class="poster dark"><img src="logo/02-white-ink.svg" alt="дальше"><p>Как обжиться<br>в новом городе?</p><img src="art/pair.png" alt="Два человека в синем и персиковом свете"></div>
+</div><footer><a href="#contents">Содержание</a><span>17 / 18</span></footer></section>
+<section id="end" data-title="Перед публикацией" class="dark">
+<h2>Проверка перед публикацией</h2>
+<div class="steps">
+<article><h3>Кому мы пишем</h3><p>Уже по первому экрану понятно, кто может обратиться в программу и с каким вопросом. Для будущего наставника предусмотрен отдельный вход.</p></article>
+<article><h3>Что мы обещаем</h3><p>Условия программы и сроки подтверждены фондом. Если это демонстрация, прямо сказано, что данные останутся в прототипе.</p></article>
+<article><h3>Кто принимает решение</h3><p>Выпускник может пропустить рассказ о себе, проверить запрос и отказаться от знакомства. Перед передачей данных назван получатель.</p></article>
+<article><h3>Как выглядит макет</h3><p>Знак читается целиком. Фигуры сохранили пропорции, тёплый свет лежит на плече. На стыке цветного и белого фона нет резкой границы.</p></article>
+<article><h3>Что видно без цвета</h3><p>Подписи читаются, выбранные варианты отмечены галочкой. Ошибка объяснена словами. Фокус клавиатуры хорошо виден.</p></article>
+<article><h3>Что происходит на телефоне</h3><p>Проверены короткий экран и открытая клавиатура. Можно вернуться назад и продолжить при увеличенном тексте и отключённой анимации.</p></article>
+</div>
+<a href="#cover" class="endlogo"><img src="logo/02-white-ink.svg" alt="Дальше, к обложке"></a>
+<footer><a href="#contents">Содержание</a><span>18 / 18</span></footer></section>
+<div id="toast" role="status" hidden></div><script>(()=>{
+const faces=[["M0 1H14 C14 6 14.5 15 15 20 H28 C43 20 54 27.5 54 39 C54 52 42.2 60 27.7 60 H0 C.7 43 .6 16 0 1Z M15 31.7 C15.2 36 15 43.5 14.5 48.3 H27 C34 48.3 39.5 45 39.5 39.5 C39.5 34 34.5 31.7 27 31.7Z","M0 1H14 C14 6 18 12 20 18 C22 24 22 27 22 31 C22 35 21 41 18 47.5 H35 C38 42 40 36 40 31 C40 26 40 23 37 17 C34 11 31 6 31 1 H45 C45 6 49 12 52 18 C55 24 55 27 55 31 C55 36 53 42 50 47.5 H67 C70 43 73 37 73 31 C73 26 72 22 69 17 C66 12 62 6 62 1 H76 C76 6 81 12 84 17 C87 22 89 27 89 31 C89 36 87 41 84 46 C81 51 78 55 78 60 H0 C0 55 3 48 5 43 C7 38 7 35 7 31 C7 27 7 23 5 18 C3 13 0 6 0 1 Z","M28.2 35.1 C28.2 44 33.8 49.2 43.3 49.2 C50.8 49.2 56.8 46.6 62.3 41 L74.5 46 C65.8 56.9 54.6 61 40.3 61 C28.3 61 20.9 57 16.8 51 C13.1 45.6 12.2 38 12.9 30.5 C13.6 23 14.3 17 18.3 11 C20.6 7.4 23.6 4.65 27.34 2.8 C31.08 .95 35.55 0 40.8 0 C59.8 0 75.8 13.2 77.8 30.5 L78.3 35.1 Z M28.3 24.8 H60.8 C57.5 16 50.9 11.6 41.8 11.6 C33.6 11.6 29.3 16.1 28.3 24.8 Z"],["M0 1H14 C14 6 15.4 15 16.4 20 H29 C43 20 57.8 26.4 57.8 37.5 C57.8 49.4 42.5 60 28 60 H0 C2 44 2 17 0 1Z M16.8 31.7 C17 36 16.3 43.5 15.2 48.3 H27 C34 48.3 42.7 44.1 42.7 38.6 C42.7 34 36.3 31.7 28.5 31.7Z","M1.8 1H15.8 C15.8 7 21.8 11 24.8 17 C27.8 22 28.8 25 28.8 30 C28.8 36 24.8 42 21.8 47.5 H38.8 C41.8 43 47.8 37 47.8 31 C47.8 26 45.8 22 42.8 18 C38.8 12 32.8 7 32.8 1 H46.8 C46.8 6 53.8 11 58.8 17 C62.8 22 63.8 26 63.8 31 C63.8 37 57.8 43 53.8 47.5 H70.8 C75.8 43 82.8 38 82.8 32 C82.8 27 79.8 23 75.8 18 C70.8 12 63.8 7 63.8 1 H77.8 C77.8 6 85.8 11 91.8 17 C96.8 22 100.8 27 100.8 32 C100.8 37 96.8 43 90.8 48 C84.8 53 81.8 56 81.8 60 H1.8 C1.8 55 4.8 49 8.8 43 C11.8 38 13.8 35 13.8 30 C13.8 26 12.8 22 9.8 17 C6.8 12 1.8 7 1.8 1 Z","M42.4 35.1 C40.8 43.9 45.3 49.2 54.9 49.2 C63.8 49.2 71.3 46.6 77.8 40.7 L103.3 45 C85.8 56.8 66.8 61 49.8 61 C36.8 61 29.4 57.5 26.8 51.9 C24.1 46 27 38.8 27 31 C27 24 24.5 20 24.5 14 C24.5 10.1 26 7.1 28.8 4.8 C32.7 1.6 38 0 45.8 0 C67.8 0 90.6 12.1 95 30.5 L96.2 35.1 Z M42.5 24.8 H74.3 C69 16.2 59.9 11.6 50.3 11.6 C41.3 11.6 40.2 16.5 42.5 24.8 Z"],["M0 1H14 C14 6 15 14 17 20 H30 C45 20 62 25 62 35 C62 46.5 45 60 29 60 H0 C0 45 0 16 0 1Z M17 31.7 C14.5 37 14.5 42 14.5 48.3 H28 C34 48.3 42 39 42 35 C42 32.2 38 31.7 31 31.7Z","M1.8 1H15.8 C15.8 7 36.8 12 36.8 19 C36.8 23 30.8 27 28.8 31 C26.8 37 25.8 42 21.8 47.5 H36.8 C40.8 43 43.8 40 43.8 35 C43.8 28 54.8 24 54.8 19 C54.8 13 33.8 7 32.8 1 H46.8 C47.8 6 67.8 10 67.8 17 C67.8 21 62.8 23 62.8 27 C62.8 32 87.8 36 55.8 47.5 H84.8 C97.8 43 104.8 40 85.8 33 C66.8 26 80.8 22 80.8 16 C80.8 11 69.8 6 67.8 1 H85.8 C92.8 4 101.8 8 101.8 12 C101.8 16 94.8 20 94.8 24 C94.8 30 118.8 34 118.8 41 C118.8 47 92.8 54 85.8 60 H6.8 C2.8 58 3.8 54 6.8 49 C10.8 43 13.8 37 15.8 31 C17.8 26 18.8 24 18.8 21 C18.8 14 1.8 10 1.8 1 Z","M57.1 35.1 C65.1 38 65.1 49 74.1 49 C84.1 49 96.1 46 96.1 42 L139.1 47 C110.1 56 76.1 57 61.1 61 C53.1 63 40.1 60 36.1 57 C32.1 53 56.1 47 50.1 40 C43.1 33 27.1 30 27.1 24 C27.1 18 49.1 14 44.1 5 C41.1 -3 63.1 -1 76.1 1 C118.1 7 97.1 18 115.1 30 L124.1 35.1 Z M45.1 24.8 H91.1 C98.1 18 90.1 12 77.1 12 C67.1 12 46.1 17 45.1 24.8 Z"]],num=/-?(?:[0-9]*\.)?[0-9]+/g,values=faces.map(face=>face.map(path=>path.match(num).map(Number)));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),pointer=matchMedia('(hover: hover)');
+const ease=t=>t*t*(3-2*t);
+document.querySelectorAll('a.word').forEach((a,i)=>{
+  const tail=[...a.querySelectorAll('svg path')].slice(-3);
+  let frame=0,level=2,over=false,focus=false;
+  function paint(value){
+    level=Math.min(3,Math.max(1,value));
+    const k=level<=2?0:1, fraction=level-1-k;
+    tail.forEach((node,j)=>{
+      const lo=values[k][j],hi=values[k+1][j];
+      let ix=0;
+      const d=Number.isInteger(level)?faces[level-1][j]:faces[k][j].replace(num,()=>{let p=ix++;return +(lo[p]+fraction*(hi[p]-lo[p])).toFixed(3)});
+      node.setAttribute('d',d);
+    });
+  }
+  function animate(duration,fn){
+    cancelAnimationFrame(frame);
+    if(reduce.matches){paint(2);return}
+    const start=performance.now();
+    function draw(now){
+      let t=Math.min(1,Math.max(0,(now-start)/duration));
+      paint(fn(t));
+      if(t<1) frame=requestAnimationFrame(draw);
+    }
+    draw(start);
+  }
+  function update(){
+    const goal=over||focus?3:2,from=level;
+    animate(goal===3?390:530,t=>from+(goal-from)*ease(t));
+  }
+  a.addEventListener('pointerenter',ev=>{if(pointer.matches&&ev.pointerType!=='touch'){over=true;update()}});
+  a.addEventListener('pointerleave',()=>{if(over){over=false;update()}});
+  a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){focus=true;update()}});
+  a.addEventListener('blur',()=>{if(focus){focus=false;update()}});
+  reduce.addEventListener('change',update);
+  if(!i&&!reduce.matches) animate(1360,t=>t<.12?1:t<.55?1+2*ease((t-.12)/.43):3-ease((t-.55)/.45));
+});
+})();
+
+;
+// One optical field. Each channel uses the current selections, never the previous frame.
+const Scene={init(){
+ const root=document.querySelector('.sculpt'),img=root.querySelector('img'),screen=root.querySelector('canvas'),ctx=screen.getContext('2d');
+ const w=screen.width,h=screen.height, reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const pixels=ctx.createImageData(w,h),D=pixels.data;
+ const bands=new Float32Array(w*h*5);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const X=(x+.5)/w-.5,Y=(y+.5)/h,dx=X+.085*Math.sin(13*Y+.6),dy=Y+.045*Math.sin(6*X+7*Y),k=(y*w+x)*5;
+  const g=(a,b,c,d)=>Math.exp(-(((dx-a)/c)**2+((dy-b)/d)**2));
+  // Keep the warm source above the waist, with a soft reflection along the sleeve.
+  const glow=(x0,y0,rx,ry)=>Math.exp(-(((X-x0)/rx)**2+((Y-y0+.12*(X-x0))/ry)**2));
+  bands[k]=.22+.78*g(-.15,.33,.23,.26)+.4*g(.11,.76,.19,.3);
+  bands[k+1]=.08+1.12*glow(.13,.21,.24,.155)+.4*glow(.24,.32,.115,.15);
+  bands[k+2]=glow(-.138,.32,.162,.126);
+  bands[k+3]=glow(.126,.207,.158,.092);
+  bands[k+4]=.08+.68*glow(.02,.245,.31,.16);
+ }
+ let previous=[0,0,0],target=[0,0,0],current=[0,0,0],started,frame;
+ function paint(v){
+  const [a,b,extra]=v,sum=a+b+extra,power=1-Math.exp(-sum*1.35);
+  if(!power){ctx.clearRect(0,0,w,h);return}
+  const blue=(a+.5*extra)/sum,amber=1-blue;
+  for(let i=0,k=0;i<D.length;i+=4,k+=5){
+   const cold=blue*bands[k],warm=amber*bands[k+1],intensity=cold+warm;
+   const c=cold+Math.sqrt(blue)*bands[k+2]*3.6,t=warm+Math.sqrt(amber)*bands[k+3]*4.25;
+   const mix=t/(c+t);
+   const core=(blue*bands[k+2]+amber*bands[k+3])*.72+.085*extra*bands[k+4];
+   D[i]=28+225*mix+core*230;D[i+1]=100+5*mix+core*146;D[i+2]=255-235*mix+core*82;
+   D[i+3]=Math.min(242,(119*blue+amber*(29+87*Math.min(1,bands[k+1]))+108*intensity+25*core)*power)
+  }
+  ctx.putImageData(pixels,0,0);
+ }
+ function tick(t){
+  const u=Math.min(1,Math.max(0,(t-started)/600)),v=u*u*(3-2*u);
+  current=previous.map((p,i)=>p+(target[i]-p)*v);paint(current);
+  if(u<1)frame=requestAnimationFrame(tick)
+ }
+ function update(state){
+  const a=state.sel.interests.size,b=state.sel.expect.size,extra=(state.story.trim()?1:0)+state.sel.comfort.size*.6;
+  if(target[0]===a&&target[1]===b&&target[2]===extra)return;
+  target=[a,b,extra];let sum=a+b+extra;
+  root.dataset.light=a+':'+b;
+  root.style.setProperty('--blue-power',sum?Math.min(.94,Math.sqrt((a+extra*.5)/sum)*.91):.12);
+  root.style.setProperty('--amber-power',sum?Math.min(.95,Math.sqrt((b+extra*.5)/sum)*.88):.05);
+  root.style.setProperty('--spread',sum?Math.min(1.17,.92+.046*sum):.8);
+  cancelAnimationFrame(frame);previous=current.slice();started=performance.now();
+  if(reduce.matches){current=target.slice();paint(target)}else frame=requestAnimationFrame(tick)
+ }
+ function mask(){let s='url("'+img.src+'")';screen.style.maskImage=s;screen.style.webkitMaskImage=s}
+ mask();window.stage={update,setGather:v=>root.classList.toggle('gather',v)}
+}}
+
+Scene.init();
+const opts=[...document.querySelectorAll('.pills button')];
+function showLight(){
+ let [a,b]=opts.map(x=>Number(x.getAttribute('aria-pressed')==='true'));
+ window.stage.update({sel:{interests:{size:a},expect:{size:b},comfort:{size:0}},story:''})
+}
+opts.forEach(x=>x.onclick=()=>{x.setAttribute('aria-pressed',x.getAttribute('aria-pressed')!=='true');showLight()});showLight();
+const tip=document.querySelector('#toast');let closeToast;
+document.querySelectorAll('[data-hex]').forEach(x=>x.onclick=async()=>{
+ try{await navigator.clipboard.writeText(x.dataset.hex);tip.textContent=x.dataset.hex+' скопирован'}catch(e){
+ const s=window.getSelection();s.selectAllChildren(x.querySelector('span'));tip.textContent='Выделен код '+x.dataset.hex}
+ tip.hidden=false;clearTimeout(closeToast);closeToast=setTimeout(()=>tip.hidden=true,1800)
+});
+</script></body></html>

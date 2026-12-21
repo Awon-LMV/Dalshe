@@ -1,0 +1,16 @@
+{
+  "ink": "#15161A",
+  "night": "#14151A",
+  "paper": "#FFFFFF",
+  "paper-soft": "#F3F6FB",
+  "text-inverse": "#F5F5F7",
+  "link": "#1945C9",
+  "sky": "#C9DCFF",
+  "peach": "#FFB282",
+  "choice-interest": "#BAD1FF",
+  "choice-topic": "#FFC7A6",
+  "choice-meeting": "#E2D9FF",
+  "error": "#B3261E",
+  "error-inverse": "#FFAB9F",
+  "focus-inverse": "#FFC7A3"
+}

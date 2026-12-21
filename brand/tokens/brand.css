@@ -1,0 +1,20 @@
+:root {
+  --dalshe-ink: #15161A;
+  --dalshe-night: #14151A;
+  --dalshe-paper: #FFFFFF;
+  --dalshe-paper-soft: #F3F6FB;
+  --dalshe-text-inverse: #F5F5F7;
+  --dalshe-link: #1945C9;
+  --dalshe-sky: #C9DCFF;
+  --dalshe-peach: #FFB282;
+  --dalshe-choice-interest: #BAD1FF;
+  --dalshe-choice-topic: #FFC7A6;
+  --dalshe-choice-meeting: #E2D9FF;
+  --dalshe-error: #B3261E;
+  --dalshe-error-inverse: #FFAB9F;
+  --dalshe-focus-inverse: #FFC7A3;
+  --dalshe-font: Onest, Arial, sans-serif;
+  --dalshe-radius-field:14px;
+  --dalshe-radius-card:28px;
+  --dalshe-target:48px;
+}
