@@ -706,6 +706,28 @@ html.in-request,html.in-request body{overflow:hidden;overscroll-behavior:none}
 .footnav small a.credit{display:inline-block;min-height:24px;padding-block:3px;color:var(--ink-2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;gap:0}
 .footnav small a.credit:hover{color:var(--ink)}
 
+/* «Стать наставником» in the header: a quiet glass pill with the same blue and peach light as the main CTA.
+   The light breathes slowly and a soft sheen passes over the glass every few seconds.
+   On hover or focus the light gathers and brightens, and the arrow steps out. */
+nav .volunteer{position:relative;isolation:isolate;padding:0 15px 0 17px;border-radius:999px;border:1px solid #ffffff26;background:#ffffff0c;transition:border-color .4s,background-color .4s}
+nav .volunteer::before{content:'';position:absolute;inset:-10px -13px;z-index:-1;border-radius:999px;pointer-events:none;
+  background:radial-gradient(ellipse 42% 62% at 28% 58%,#87b1ffa6,transparent 72%),radial-gradient(ellipse 38% 58% at 74% 42%,#ffb4859c,transparent 72%);
+  filter:blur(10px);opacity:.6;transition:opacity .5s,scale .5s}
+nav .volunteer::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,#ffffff2e 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:160% 0}
+nav .volunteer svg{transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+nav .volunteer:hover,nav .volunteer:focus-visible{text-decoration:none;border-color:#ffffff52;background:#ffffff17}
+nav .volunteer:hover::before,nav .volunteer:focus-visible::before{opacity:1;scale:1.08}
+nav .volunteer:hover svg,nav .volunteer:focus-visible svg{translate:2px -2px}
+@keyframes vol-breathe{0%{opacity:.42;translate:-5px 1px}50%{opacity:.8}100%{opacity:.5;translate:5px -1px}}
+@keyframes vol-sheen{0%,72%{background-position:160% 0}92%,100%{background-position:-60% 0}}
+@media(prefers-reduced-motion:no-preference){
+  nav .volunteer:not(:hover):not(:focus-visible)::before{animation:vol-breathe 7s ease-in-out infinite alternate}
+  nav .volunteer::after{animation:vol-sheen 9s ease-in-out 2.5s infinite}
+}
+@media(max-width:680px){nav .volunteer{padding:0 12px 0 14px}}
+@media(max-width:360px){nav .volunteer{padding:0 9px 0 11px;gap:3px}}
+
 </style>
 </head>
 <body>
