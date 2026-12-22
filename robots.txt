@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /Dalshe/next/
+Disallow: /Dalshe/brand/
