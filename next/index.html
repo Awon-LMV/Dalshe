@@ -735,8 +735,7 @@ nav .volunteer:hover svg,nav .volunteer:focus-visible svg{translate:2px -2px}
 /* Send: the form dims while the swarm of light (js/swarm.js) leaves the button. */
 .stage .step-contact{transition:opacity .45s ease,filter .45s ease}
 .stage.sending .step-contact{opacity:.14;filter:blur(1.5px)}
-.swarm{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60;transition:opacity .5s}
-.swarm.out{opacity:0}
+.swarm{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
 
 </style>
 </head>
@@ -1143,64 +1142,88 @@ c.onpointerleave=()=>c.style.removeProperty('--shift')
 
 </script>
 <script>
-// Send animation: a swarm of blue and peach light leaves the send button, sweeps the screen like a flock
-// and settles while the form dims. flow.js waits for the returned promise, then shows «Запрос принят».
-// Canvas 2D, no dependencies. Skipped entirely with prefers-reduced-motion.
+// Send animation: fine points of light leave the send button, spread over the whole screen, drift there
+// as a slow fluid and dissolve while «Запрос принят» appears underneath. They never gather back.
+// Positions are a function of time, not a step-by-step simulation, so slow devices drop frames
+// but keep the same motion. Canvas 2D, no dependencies. Skipped with prefers-reduced-motion.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const COLORS = [[159, 186, 255], [135, 177, 255], [255, 189, 149], [255, 214, 190], [226, 235, 255]];
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const REVEAL = 2300;  // ms: the status screen starts to appear
+  const END = 4600;     // ms: the last points are gone
+  const COLORS = ['#eef2ff', '#a9c2ff', '#ffc9a6'];  // neutral, blue, peach
+  const LEVELS = 10;    // points are drawn in batches of equal colour and opacity
+  const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const out = v => 1 - Math.pow(1 - clamp(v), 3.2);
 
-  window.swarm = (from, host = document.body, to = null, duration = 1900) => new Promise(resolve => {
+  // Three slow plane waves. Their slope moves the points, so the cloud folds into soft threads and voids.
+  const WAVES = [[.86, .51, 1, .52, 0], [-.42, .91, 1.37, -.43, 2.1], [.97, -.24, 1.83, .61, 4.4]];
+
+  window.swarm = (from, host = document.body) => new Promise(resolve => {
     if (reduce.matches || !from) return resolve();
-    const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
     const c = document.createElement('canvas');
     c.className = 'swarm'; c.setAttribute('aria-hidden', 'true');
-    c.width = W * dpr; c.height = H * dpr;
-    host.append(c);
-    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    const g = c.getContext('2d');
+    if (!g) return resolve();
+    g.scale(dpr, dpr); host.append(c);
+    // A timer, not the last frame: the request is never held up by a slow or hidden tab.
+    setTimeout(resolve, REVEAL);
+
     const b = from.getBoundingClientRect(), ox = b.left + b.width / 2, oy = b.top + b.height / 2;
-    const N = W < 700 ? 240 : 420;
-    const P = Array.from({length: N}, (_, i) => {
-      const a = Math.random() * Math.PI * 2, s = 6 + Math.random() * 16;
-      return {x: ox + (Math.random() - .5) * b.width * .8, y: oy + (Math.random() - .5) * b.height * .6,
-        vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: .8 + Math.random() * 1.9,
-        k: .018 + Math.random() * .03, ox: (Math.random() - .5) * 220, oy: (Math.random() - .5) * 140,
-        ph: Math.random() * 6.28, col: COLORS[i % COLORS.length]};
+    // The status text appears where the form is now: points there leave first, so nothing speckles the words.
+    const t = (from.closest('.step') || from).getBoundingClientRect();
+    const reach = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy));
+    const k = 2 * Math.PI / Math.max(300, Math.min(520, W * .5)), pad = 60;
+    const N = Math.round(Math.max(1300, Math.min(4200, W * H / 240)));
+    const P = Array.from({length: N}, () => {
+      const x = -pad + Math.random() * (W + pad * 2), y = -pad + Math.random() * (H + pad * 2);
+      const far = Math.hypot(x - ox, y - oy) / reach;
+      const text = x > t.left - 70 && x < t.right + 50;
+      return {x, y, sx: ox + (Math.random() - .5) * b.width * .9, sy: oy + (Math.random() - .5) * b.height * .7,
+        delay: Math.random() * 320, fly: 1100 + far * 700 + Math.random() * 500,
+        bend: (Math.random() - .5) * .5 + .28, size: .62 + Math.random() * .6,
+        gone: text ? 1450 + Math.random() * 450 : 2350 + far * 600 + Math.random() * 650, tint: Math.random()};
     });
-    // The flock follows a leader that loops across the screen, then settles into the figure
-    // (or the centre of the screen when the figure is hidden), where the light of the status screen gathers.
-    let fx = W / 2, fy = H * .46;
-    if (to) { const r = to.getBoundingClientRect(); if (r.width > 20 && r.height > 20 && r.bottom > 0 && r.top < H) { fx = r.left + r.width / 2; fy = r.top + r.height * .42; } }
-    const leader = t => {
-      const cx = W / 2, cy = H * .46, ax = W * .34, ay = H * .26;
-      const u = t * Math.PI * 2.1 + .6;
-      const px = cx + Math.sin(u) * ax * (1 - t * .85), py = cy + Math.sin(u * 2) * ay * (1 - t * .85);
-      const m = ease(Math.max(0, (t - .5) / .5));
-      return [px + (fx - px) * m, py + (fy - py) * m];
-    };
-    const t0 = performance.now();
+    const batch = Array.from({length: COLORS.length * LEVELS}, () => []);
+    let t0;
     const frame = now => {
-      const t = Math.min(1, (now - t0) / duration);
-      g.globalCompositeOperation = 'destination-out';
-      g.fillStyle = `rgba(0,0,0,${t < .85 ? .26 : .45})`; g.fillRect(0, 0, W, H);
-      g.globalCompositeOperation = 'lighter';
-      const [lx, ly] = leader(t), burst = t < .18, spread = 1 - ease(Math.max(0, (t - .55) / .45));
-      const fade = t < .08 ? t / .08 : t > .8 ? 1 - (t - .8) / .2 : 1;
+      t0 ??= now;
+      const ms = now - t0, s = ms / 1000;
+      if (ms >= END) return c.remove();
+      for (const list of batch) list.length = 0;
       for (const p of P) {
-        if (!burst) {
-          const tx = lx + p.ox * spread + Math.sin(now / 260 + p.ph) * 18 * spread;
-          const ty = ly + p.oy * spread + Math.cos(now / 310 + p.ph) * 14 * spread;
-          p.vx += (tx - p.x) * p.k; p.vy += (ty - p.y) * p.k;
+        const live = ms - p.delay;
+        if (live <= 0) continue;
+        const e = out(live / p.fly), fade = 1 - smooth((ms - p.gone) / 950);
+        if (fade <= 0) continue;
+        let dx = 0, dy = 0;
+        for (const [ux, uy, f, w, ph] of WAVES) {
+          const a = Math.cos((p.x * ux + p.y * uy) * k * f + s * w * 1.5 + ph) / (k * f) * .62;
+          dx += ux * a; dy += uy * a;
         }
-        p.vx *= burst ? .93 : .88; p.vy *= burst ? .93 : .88;
-        p.x += p.vx; p.y += p.vy;
-        const [r, gg, bb] = p.col, sp = Math.min(1, Math.hypot(p.vx, p.vy) / 14);
-        g.fillStyle = `rgba(${r},${gg},${bb},${(.55 + sp * .45) * fade})`;
-        g.beginPath(); g.arc(p.x, p.y, p.r * (1 + sp * .6), 0, 6.283); g.fill();
+        // The path bends a little on the way out, so the spread reads as air, not as a firework.
+        const vx = p.x + dx - p.sx, vy = p.y + dy - p.sy, r = (1 - e) * p.bend, cs = Math.cos(r), sn = Math.sin(r);
+        const x = p.sx + (vx * cs - vy * sn) * e, y = p.sy + (vx * sn + vy * cs) * e - s * 5;
+        if (x < -4 || y < -4 || x > W + 4 || y > H + 4) continue;
+        // Broad slow light over the cloud: some areas are bright and near, others faint and far.
+        const glow = smooth(.5 + .36 * Math.sin(p.x * k * .55 - p.y * k * .38 + s * .9) + .3 * Math.sin(p.y * k * .8 + p.x * k * .2 - s * .7 + 1.3));
+        const alpha = (.16 + .84 * glow) * fade * smooth(live / 260);
+        const level = Math.min(LEVELS - 1, Math.floor(alpha * LEVELS));
+        const warm = .5 + .5 * Math.sin(p.x * k * .42 + p.y * k * .3 + s * .35);
+        const col = p.tint < .42 ? 0 : p.tint * .5 + warm * .6 > .72 ? 2 : 1;
+        batch[col * LEVELS + level].push(x, y, p.size * (.75 + glow * .95) * (.7 + .3 * fade));
       }
-      if (t < 1) requestAnimationFrame(frame);
-      else { c.classList.add('out'); setTimeout(() => c.remove(), 500); resolve(); }
+      g.clearRect(0, 0, W, H);
+      batch.forEach((list, i) => {
+        if (!list.length) return;
+        g.globalAlpha = (i % LEVELS + .6) / LEVELS; g.fillStyle = COLORS[Math.floor(i / LEVELS)];
+        g.beginPath();
+        for (let j = 0; j < list.length; j += 3) { g.moveTo(list[j] + list[j + 2], list[j + 1]); g.arc(list[j], list[j + 1], list[j + 2], 0, 6.2832); }
+        g.fill();
+      });
+      requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
   });
@@ -1442,7 +1465,7 @@ c.onpointerleave=()=>c.style.removeProperty('--shift')
       S.verified = true; renderContact(); $('[data-submit]', contact).focus(); announce('Номер подтверждён. Можно отправить запрос.'); return;
     }
     S.sending = true; renderContact(); stage.classList.add('sending'); announce('Отправляем запрос.');
-    const fly = window.swarm ? window.swarm($('[data-submit]', contact), modal.open ? modal : document.body, $('.stage-figure', stage)) : Promise.resolve();
+    const fly = window.swarm ? window.swarm($('[data-submit]', contact), modal.open ? modal : document.body) : Promise.resolve();
     Promise.all([fly, new Promise(r => setTimeout(r, 1100))]).then(() => {
       S.sending = false; S.created = new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}); S.sent = true; $('.status-link').hidden = false;
       stage.classList.remove('sending'); go('done',{inline:!modal.open,focus:modal.open,scroll:modal.open});
